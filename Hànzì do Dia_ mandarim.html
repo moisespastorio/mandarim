@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hànzì do Dia: mandarim</title>
+<meta name="claude:search" content="Flashcards de mandarim para celular com categorias, áudio, caracteres chineses, pinyin e significado em português, usando repetição espaçada. Parece um caderno de caligrafia chinesa.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3ee;--card:#fffefa;--ink:#17302a;--mute:#5b7069;--line:#c9d6cd;--red:#b8321f;--jade:#1f6f58;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10201c;--card:#182d27;--ink:#e8f1ec;--mute:#9db5ac;--line:#35514a;--red:#ff8068;--jade:#63c7a6;--on:#10201c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10201c;--card:#182d27;--ink:#e8f1ec;--mute:#9db5ac;--line:#35514a;--red:#ff8068;--jade:#63c7a6;--on:#10201c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito Sans",system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+h1{font-size:1.6rem;margin:.3rem 0}
+p{margin:.4rem 0;color:var(--mute)}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem;min-height:48px;cursor:pointer}
+.cat{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;margin-top:.6rem}
+.cat i{font:700 2rem "Noto Serif SC",serif;color:var(--red);font-style:normal}
+.cat small{display:block;color:var(--mute);font-weight:400}
+.main{width:100%;background:var(--jade);color:var(--on);border:0;margin-top:.7rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;text-align:center;margin-top:.8rem}
+.grid{aspect-ratio:1;max-width:15rem;margin:auto;border:2px solid var(--red);display:grid;place-items:center;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.hz{font:500 5.5rem/1.2 "Noto Serif SC",serif;white-space:nowrap}
+.py{font-size:1.5rem;color:var(--red);font-weight:800}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.7rem}
+.row button{padding:.5rem .1rem}
+.row small{display:block;font-weight:400;color:var(--mute);font-size:.75rem}
+.bar{display:flex;height:14px;border-radius:9px;overflow:hidden;background:var(--line);margin:.5rem 0}
+.bar i{background:var(--jade)}.bar b{background:var(--red)}
+input[type=search]{width:100%;font:inherit;padding:.8rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:flex;gap:.5rem;align-items:center;margin-top:.8rem}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const CATS=[
+["你","Cumprimentos","你好|nǐ hǎo|olá;再见|zàijiàn|tchau;谢谢|xièxie|obrigado(a);不客气|bú kèqi|de nada;对不起|duìbuqǐ|desculpa;没关系|méi guānxi|não tem problema;请|qǐng|por favor;早上好|zǎoshang hǎo|bom dia;晚安|wǎn’ān|boa noite (ao dormir);是|shì|ser; sim, é"],
+["三","Números","一|yī|um;二|èr|dois;三|sān|três;四|sì|quatro;五|wǔ|cinco;六|liù|seis;七|qī|sete;八|bā|oito;九|jiǔ|nove;十|shí|dez"],
+["家","Família e pessoas","我|wǒ|eu;他|tā|ele;她|tā|ela;爸爸|bàba|papai;妈妈|māma|mamãe;哥哥|gēge|irmão mais velho;姐姐|jiějie|irmã mais velha;弟弟|dìdi|irmão mais novo;妹妹|mèimei|irmã mais nova;朋友|péngyou|amigo(a)"],
+["饭","Comida e bebida","水|shuǐ|água;茶|chá|chá;咖啡|kāfēi|café;米饭|mǐfàn|arroz cozido;面条|miàntiáo|macarrão;肉|ròu|carne;鱼|yú|peixe;鸡蛋|jīdàn|ovo;水果|shuǐguǒ|fruta;好吃|hǎochī|gostoso"],
+["做","Verbos","吃|chī|comer;喝|hē|beber;看|kàn|ver, olhar;听|tīng|ouvir;说|shuō|falar;去|qù|ir;来|lái|vir;买|mǎi|comprar;喜欢|xǐhuan|gostar;学习|xuéxí|estudar"],
+["天","Tempo","今天|jīntiān|hoje;明天|míngtiān|amanhã;昨天|zuótiān|ontem;现在|xiànzài|agora;年|nián|ano;月|yuè|mês; lua;星期|xīngqī|semana;早上|zǎoshang|manhã;晚上|wǎnshang|noite;时候|shíhou|momento, quando"],
+["国","Lugares","家|jiā|casa, família;学校|xuéxiào|escola;商店|shāngdiàn|loja;饭馆|fànguǎn|restaurante;医院|yīyuàn|hospital;厕所|cèsuǒ|banheiro;火车站|huǒchēzhàn|estação de trem;中国|Zhōngguó|China;巴西|Bāxī|Brasil;哪里|nǎlǐ|onde"],
+["大","Adjetivos","大|dà|grande;小|xiǎo|pequeno;多|duō|muito;少|shǎo|pouco;好|hǎo|bom;热|rè|quente;冷|lěng|frio;贵|guì|caro;便宜|piányi|barato;漂亮|piàoliang|bonito"],
+["色","Cores","颜色|yánsè|cor;红色|hóngsè|vermelho;蓝色|lánsè|azul;绿色|lǜsè|verde;黄色|huángsè|amarelo;黑色|hēisè|preto;白色|báisè|branco;灰色|huīsè|cinza;粉色|fěnsè|rosa;紫色|zǐsè|roxo"],
+["身","Corpo","身体|shēntǐ|corpo;头|tóu|cabeça;头发|tóufa|cabelo;眼睛|yǎnjing|olho;耳朵|ěrduo|orelha;鼻子|bízi|nariz;嘴|zuǐ|boca;手|shǒu|mão;脚|jiǎo|pé;肚子|dùzi|barriga"],
+["猫","Animais","狗|gǒu|cachorro;猫|māo|gato;鸟|niǎo|pássaro;马|mǎ|cavalo;牛|niú|boi, vaca;猪|zhū|porco;羊|yáng|ovelha, cabra;熊猫|xióngmāo|panda;老虎|lǎohǔ|tigre;龙|lóng|dragão"],
+["房","Casa e objetos","房间|fángjiān|quarto, cômodo;门|mén|porta;窗户|chuānghu|janela;桌子|zhuōzi|mesa;椅子|yǐzi|cadeira;床|chuáng|cama;电脑|diànnǎo|computador;手机|shǒujī|celular;书|shū|livro;衣服|yīfu|roupa"],
+["车","Viagem e transporte","飞机|fēijī|avião;汽车|qìchē|carro;地铁|dìtiě|metrô;出租车|chūzūchē|táxi;自行车|zìxíngchē|bicicleta;机场|jīchǎng|aeroporto;酒店|jiǔdiàn|hotel;护照|hùzhào|passaporte;票|piào|bilhete;地图|dìtú|mapa"],
+["问","Perguntas","什么|shénme|o quê;谁|shéi|quem;为什么|wèi shénme|por quê;怎么|zěnme|como;怎么样|zěnmeyàng|que tal, como é;多少|duōshao|quanto;几|jǐ|quantos (poucos);哪个|nǎge|qual;吗|ma|partícula de pergunta sim/não;可以|kěyǐ|poder, ser permitido"],
+["工","Trabalho e estudo","工作|gōngzuò|trabalho;公司|gōngsī|empresa;同事|tóngshì|colega de trabalho;老师|lǎoshī|professor(a);学生|xuésheng|estudante;医生|yīshēng|médico(a);考试|kǎoshì|prova;问题|wèntí|pergunta, problema;汉语|Hànyǔ|língua chinesa;钱|qián|dinheiro"],
+["山","Clima e natureza","天气|tiānqì|tempo (clima);下雨|xià yǔ|chover;下雪|xià xuě|nevar;风|fēng|vento;太阳|tàiyáng|sol;月亮|yuèliang|lua;山|shān|montanha;河|hé|rio;海|hǎi|mar;树|shù|árvore"],
+["动","Mais verbos","睡觉|shuìjiào|dormir;起床|qǐchuáng|levantar da cama;走|zǒu|andar;跑|pǎo|correr;读|dú|ler em voz alta;写|xiě|escrever;做|zuò|fazer;知道|zhīdào|saber;想|xiǎng|pensar, querer;要|yào|querer, precisar"]
+].map(([icon,name,s])=>({icon,name,words:s.split(/;(?=[^;|]+\|)/).map(w=>{const[h,p,m]=w.split("|");return{h,p,m}})}));
+
+const KEY="hanzi-srs",app=document.getElementById("app"),DAY=864e5;
+let prog={},listen=false,queue=[],cat,ref=null,saving=false,dirty=false;
+try{prog=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function merge(o){for(const k in o)if(!prog[k]||o[k].t>prog[k].t)prog[k]=o[k]}
+async function push(){dirty=true;if(!ref||saving)return;saving=true;try{while(dirty){dirty=false;await ref.set({prog})}}catch(e){}saving=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}push()}
+(async()=>{try{if(!window.claude)return;const u=await claude.use("user"),db=await claude.use("db");if(!u||!db)return;const r=db.doc("data/users/"+await u.id()+"/progress/main"),s=await r.get();if(s.exists)merge(s.data().prog);else if(s.metadata&&s.metadata.fromCache)return;ref=r;if(Object.keys(prog).length)push();if(!cat)home()}catch(e){}})();
+
+const zh=()=>window.speechSynthesis&&speechSynthesis.getVoices().find(v=>/^(zh[-_](CN|Hans)|cmn)/i.test(v.lang));
+function say(t,rate=.85){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=rate;const v=zh();if(v)u.voice=v;speechSynthesis.speak(u)}
+function el(tag,cls,text,fn){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;if(fn)e.onclick=fn;return e}
+const ALL={name:"Revisão geral",words:CATS.flatMap(c=>c.words)};
+const day=(n=0)=>new Date(Date.now()-n*DAY).toLocaleDateString("sv");
+const streak=()=>{const s=prog._s;return s&&(s.d===day()||s.d===day(1))?s.n:0};
+function bar(words){const n=words.length,ok=words.filter(w=>prog[w.h]&&prog[w.h].i>=7).length,go=words.filter(w=>prog[w.h]).length-ok,b=el("div","bar"),a=el("i"),r=el("b");a.style.width=ok/n*100+"%";r.style.width=go/n*100+"%";b.append(a,r);b.title=`${ok} dominadas, ${go} aprendendo, ${n-ok-go} novas`;return b}
+function dict(){
+cat=ALL;const q=el("input"),list=el("div");q.type="search";q.placeholder="Buscar em português, pinyin ou 汉字";
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ /g,"");
+const draw=()=>{list.replaceChildren();for(const w of ALL.words)if(norm(w.h+"|"+w.p+"|"+w.m).includes(norm(q.value))){const b=el("button","cat","",()=>say(w.h)),d=el("div","",w.p);d.append(el("small","",w.m));b.append(el("i","",w.h),d);list.append(b)}};
+q.oninput=draw;app.replaceChildren(el("button","","Categorias",home),el("p","","Toque numa palavra para ouvir."),q,list);draw();
+}
+const due=c=>c.words.filter(w=>prog[w.h]&&prog[w.h].due<=Date.now());
+const fresh=c=>c.words.filter(w=>!prog[w.h]);
+
+function home(){
+cat=null;app.replaceChildren(el("h1","","汉字 do Dia"),el("p","",ref?"✅ Progresso salvo na sua conta Claude":"📱 Progresso salvo só neste aparelho"));
+const all=ALL.words,n=due(ALL).length,seen=all.filter(w=>prog[w.h]),ok=seen.filter(w=>prog[w.h].i>=7).length,card=el("div","card");
+card.append(el("div","py",n?`${n} para revisar`:"Nada para revisar agora"),bar(all),el("p","",`${ok} dominadas (verde), ${seen.length-ok} aprendendo (vermelho), ${all.length-seen.length} novas`),el("p","",`🔥 ${streak()} dia(s) seguido(s)`));
+if(n)card.append(el("button","main","Revisar agora",()=>start(ALL,false,true)));
+card.append(el("button","main","Todas as palavras",dict));app.append(card);
+for(const c of CATS){const b=el("button","cat","",()=>start(c)),d=el("div","",c.name);d.append(el("small","",`${due(c).length} para revisar, ${fresh(c).length} novas`),bar(c.words));d.style.flex=1;b.append(el("i","",c.icon),d);app.append(b)}
+const l=el("label"),i=el("input");i.type="checkbox";i.checked=listen;i.onchange=()=>listen=i.checked;l.append(i,"Modo ouvido: esconder os caracteres até revelar");app.append(l);
+if(!window.speechSynthesis)app.append(el("p","","Este navegador não tem áudio por voz. Tente o Chrome ou o Safari."));
+}
+function start(c,extra,onlyDue){
+cat=c;queue=[...due(c),...(onlyDue?[]:fresh(c).slice(0,10))];
+if(extra)queue=[...c.words].sort(()=>Math.random()-.5);
+show();
+}
+function days(w,g){const s=prog[w.h]||{i:0,e:2.5};return g===0?0:g===1?Math.max(.5,s.i*1.2):g===2?(s.i?Math.max(1,s.i*s.e):1):(s.i?Math.max(4,s.i*s.e*1.3):4)}
+const fmt=d=>d===0?"já volta":d<1?"12 h":Math.round(d)+(Math.round(d)===1?" dia":" dias");
+function grade(w,g){
+const s=prog[w.h]||{i:0,e:2.5},i=days(w,g);
+prog[w.h]={i,e:Math.min(3,Math.max(1.3,s.e+[-.2,-.15,0,.15][g])),due:Date.now()+(g?i*DAY:6e4),t:Date.now()};
+if(streak()===0||prog._s.d!==day())prog._s={n:streak()+1,d:day(),t:Date.now()};
+save();queue.shift();if(!g)queue.splice(3,0,w);show();
+}
+function show(){
+const top=el("div","top");top.append(el("button","","Categorias",home),el("p","",`${cat.name}: ${queue.length} na fila`));
+app.replaceChildren(top);
+const w=queue[0];
+if(!w){const c=el("div","card");c.append(el("div","hz","好"),el("p","","Tudo em dia nesta categoria. Volte quando houver revisões."),el("button","main","Praticar tudo mesmo assim",()=>start(cat,true)));app.append(c);return}
+const card=el("div","card"),grid=el("div","grid"),hz=el("div","hz",listen?"？":w.h);
+const size=()=>hz.style.fontSize=[0,8,5.5,4,4][hz.textContent.length]+"rem";size();grid.append(hz);
+const au=el("div","top");au.append(el("button","main","🔊 Ouvir",()=>say(w.h)),el("button","main","🐢 Devagar",()=>say(w.h,.5)));
+const rev=el("button","main","Mostrar resposta",()=>{
+hz.textContent=w.h;size();rev.remove();
+card.append(el("div","py",w.p),el("p","",w.m));
+const r=el("div","row");["Errei","Difícil","Bom","Fácil"].forEach((n,g)=>{const b=el("button","",n,()=>grade(w,g));b.append(el("small","",fmt(days(w,g))));r.append(b)});card.append(r);
+});
+card.append(grid,au,rev);app.append(card);
+if(window.speechSynthesis&&speechSynthesis.getVoices().length&&!zh())app.append(el("p","","Não achei voz em chinês neste aparelho. Instale “Chinês (China)” nas configurações de texto para fala."));
+say(w.h);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+home();
+</script>
+</body>
+</html>
